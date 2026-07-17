@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hotel Booking System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="text-center text-primary mb-4">
+        🏨 Hotel Booking System
+    </h1>
+    <div class="text-center mb-4">
+
+        <a href="/" class="btn btn-secondary">
+            Home
+        </a>
+
+        <a href="/booking" class="btn btn-primary">
+            Book Now
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4" th:each="hotel : ${hotels}">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h3 class="card-title"
+                        th:text="${hotel.name}">
+                    </h3>
+
+                    <p>
+                        <strong>Location:</strong>
+                        <span th:text="${hotel.location}"></span>
+                    </p>
+
+                    <p th:text="${hotel.description}"></p>
+
+                    <h5 class="text-success">
+                        ₹ <span th:text="${hotel.price}"></span>
+                    </h5>
+
+                    <div class="mt-3">
+
+                        <a href="/rooms" class="btn btn-success">
+                            View Rooms
+                        </a>
+
+                        <a href="/booking" class="btn btn-primary">
+                            Booking Form
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
